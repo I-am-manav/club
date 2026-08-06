@@ -1,0 +1,46 @@
+export const PLANS = [
+  {
+    name: "Social",
+    price: "\u00A325",
+    period: "/month",
+    description: "For players who drop in most weeks.",
+    features: [
+      "Access during off-peak hours",
+      "2 guest passes / month",
+      "10% off food & drink",
+      "Member event access",
+    ],
+    featured: false,
+    cta: "Enquire",
+  },
+  {
+    name: "Player",
+    price: "\u00A355",
+    period: "/month",
+    description: "The membership most of the room is on.",
+    features: [
+      "Unlimited table access",
+      "Priority table booking",
+      "4 guest passes / month",
+      "Free cue storage",
+      "League night access",
+    ],
+    featured: true,
+    cta: "Become a Member",
+  },
+  {
+    name: "Master",
+    price: "\u00A3120",
+    period: "/month",
+    description: "Full run of the club, any hour.",
+    features: [
+      "Everything in Player",
+      "24-hour access",
+      "Poker room priority",
+      "Personal cue locker",
+      "Complimentary tournament entry",
+    ],
+    featured: false,
+    cta: "Enquire",
+  },
+];

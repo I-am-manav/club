@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+/*
+  Design tokens for The Cue Club Coventry.
+  Sourced from the venue's real materials: Strachan baize (green + grey),
+  brass fixtures, oxblood leather, chalk. Kept in @theme so every
+  Tailwind utility (bg-brass, text-chalk, font-display, etc.) is generated
+  automatically — no separate tailwind.config.js needed in Tailwind v4.
+*/
+:root {
+  /* Read by CinematicChrome's letterbox bars; written by each
+     SceneTitle's scrub timeline. Lives outside @theme since it's a
+     runtime value, not a design token. */
+  --letterbox-flare: 0px;
+}
+
+@theme {
+  --color-ink: #0b0c0e;       /* base background — the room in the dark */
+  --color-smoke: #1a1c1f;     /* elevated surface, one step above ink */
+  --color-baize: #0f3d2e;     /* snooker felt green */
+  --color-match-grey: #4a4e4c;/* pool felt grey */
+  --color-brass: #c9a24b;     /* fixtures, CTAs, accents */
+  --color-brass-bright: #e8c97a; /* lit-edge / bloom highlight variant */
+  --color-chalk: #ededea;
+  --color-leather: #5c2a26;
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-club: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --animate-scroll-line: scroll-line 2.2s ease-in-out infinite;
+}
+
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-ink text-chalk font-body antialiased overflow-x-hidden;
+  }
+
+  ::selection {
+    background: var(--color-brass);
+    color: var(--color-ink);
+  }
+
+  /* Visible, on-brand focus ring for keyboard users — never remove outline
+     without replacing it. */
+  :focus-visible {
+    outline: 2px solid var(--color-brass-bright);
+    outline-offset: 3px;
+  }
+}
+
+@layer utilities {
+  /* Used by the headline mask-reveal: each word sits inside an
+     overflow-hidden span so GSAP can slide the inner span up from 110%. */
+  .word-mask {
+    overflow: hidden;
+    display: inline-block;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+}
+
+/* Lenis's own recommended reset (see lib/lenis.js) — additive, doesn't
+   touch anything above. html.lenis-* classes are toggled by Lenis itself. */
+html.lenis {
+  height: auto;
+}
+html.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+html.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
